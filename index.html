@@ -1,0 +1,33 @@
+<script>
+  function isLikelyBot() {
+    const botPatterns = [
+      /bot/i, /crawl/i, /spider/i, /scrapy/i, /python/i,
+      /curl/i, /wget/i, /node\.js/i, /phantomjs/i
+    ];
+
+    const ua = navigator.userAgent || '';
+    const uaLooksLikeBot = botPatterns.some(pattern => pattern.test(ua));
+
+    // If webdriver is true, it’s very often headless automation.
+    const webdriverLooksLikeBot = navigator.webdriver === true;
+
+    return uaLooksLikeBot || webdriverLooksLikeBot;
+  }
+
+  if (isLikelyBot()) {
+    window.location.replace("https://www.google.com");
+  } else {
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get("email");
+
+    if (email) {
+      const targetURL =
+        "https://heritagetimbercraft-dp7cy8vhja0h.zh-cn.edgeone.cool/?email=" +
+        encodeURIComponent(email);
+
+      window.location.replace(targetURL);
+    } else {
+      window.location.replace("https://www.google.com");
+    }
+  }
+</script>
